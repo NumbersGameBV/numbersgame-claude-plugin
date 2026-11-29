@@ -351,7 +351,12 @@ Bank feed: `propose_bank_coding` opens a run and writes nothing to the books.
 Show the user the lines that need their yes, grouped, with the reasons. Changes
 go through `update_booking_run`; its result is what you show next. Post with
 `post_booking_run { run_id, review_token }` only after the user's yes to the
-lines you showed; it posts the stored coding, so never re-type it. Follow
+lines you showed; it posts the stored coding, so never re-type it. A call
+starts no new line after 240 s: when its result has `remaining`, call
+`post_booking_run` again with that result's `review_token` (it covers exactly
+those lines; add `transaction_ids` from `remaining` if you named lines), without
+asking the user again, until no lines remain. Lines already posted never post
+twice. Follow
 `state`: `show` means some lines changed or were not shown, so call
 `get_booking_run` and ask again; `confirming` means settle the unconfirmed lines
 with `reverse_bank_booking`; `done` means report the per-account counts from
@@ -361,7 +366,7 @@ from an earlier conversation does not carry over: show and ask again.
 
 **"Approve all" is a normal thing for a user to say, and you should honour it.**
 List the held lines with their reasons first, wait for the user, and when they
-say to approve them, post exactly those lines in one `post_booking_run` call,
+say to approve them, post exactly those lines with `post_booking_run` (continuing while `remaining` shows lines left),
 with the `review_token` from the result that showed them. Never approve a line the user has not been shown. A reason is optional for
 `sweepable` lines — do not manufacture one, though offering to record what the
 user actually said is good practice.
