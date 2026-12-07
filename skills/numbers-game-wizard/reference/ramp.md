@@ -1,7 +1,7 @@
 # Ramp — a separate, read-only connector
 
 Some clients run their bills and company cards in **Ramp**. Their Ramp business is
-linked to the NumbersGame company on the Companies screen, and the company's .md
+linked to the NumbersGame company on the Ramp page in NumbersGame, and the company's .md
 file then has a **Ramp (read-only)** section naming the Ramp business and entity.
 
 - **Two connectors, two systems.** Ramp data comes from the **NumbersGame – Ramp**
@@ -37,7 +37,7 @@ file then has a **Ramp (read-only)** section naming the Ramp business and entity
   otherwise, and says which. `ramp_find_problems` also flags POs billed above their
   amount, goods received but not billed, and billed but not received. If it lists these
   under `skipped_checks`, the Ramp business was connected before those permissions were
-  requested: it is reconnected from the Ramp bar in the portal.
+  requested: it is reconnected from the Ramp page in the portal.
 - **Receipts.** `include_receipt_details: true` on `ramp_search_transactions` or
   `ramp_search_reimbursements` shows each receipt's upload date and who uploaded it.
   The receipt file stays in Ramp.

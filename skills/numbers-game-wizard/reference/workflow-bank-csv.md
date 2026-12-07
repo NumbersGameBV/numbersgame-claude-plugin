@@ -49,6 +49,11 @@ is partly booked.
   journal entry.
 - Confirm which QuickBooks bank or card account this statement belongs to via
   `search_accounts`. Never guess it from the file name.
+- **VAT/GST (QuickBooks outside the US).** Ask the user which VAT code applies
+  (an id from `get_ledger_settings` `tax_codes`; never guess one) and pass it as
+  `tax_code_ref` from the first call, dry run included. A row at another rate
+  gives its own `tax_code_ref`. Without a code the import is refused
+  (`tax_code_required`). Amounts stay gross.
 
 ### Card platform exports (Ramp, Brex, expense tools)
 
@@ -145,6 +150,8 @@ issued anyway is how partial imports happen.
 
 The dry run also runs every row through the same coding check as the bank feed: the company's bank rules, open bills a payment should settle, capital purchases, payroll and the rest. Each row carries `engine` (a score, `vetoes` and their reasons, the account the company's rule names when it differs from yours), and rows that would be **held** say why (`held_because`) and what clears them (`needs`). **Show the user every flagged row before posting**, fix what they agree with, and collect their answers. The score is information only: it never holds a row. If a row is held for `basis_not_set`, ask the user whether the company is on a cash or an accrual basis and set it with `set_accounting_policy`; never choose it yourself.
 
+On a VAT/GST company the result lists `without_vat`: the rows that would post with a code that records no VAT, and in `without_vat.held_rows` the held rows that will post without VAT once approved. Check each with the user, and give any row that carries VAT its own `tax_code_ref` before posting.
+
 On a **Xero** company the dry run may also say **REGISTER INCOMPLETE**: the transactions NumbersGame can read on that account do not add up to Xero's own bank summary for the period, usually because of a Receipt or an Expense Claim that Xero does not let the connector read. The duplicate check cannot see that difference, so posting will be refused (`register_incomplete`). Show the user both totals and the difference. Suggest importing month by month first: only the months holding the unseen item are refused, and the rest post normally. For a month that still reports it, the user looks in Xero for an item of that difference; only once they confirm none of the statement rows is it, post with `register_incomplete_reason` saying what they checked. Never send it pre-emptively, and never on your own judgement.
 
 ### Step 6 — Post
@@ -155,7 +162,7 @@ Call `bulk_create_transactions` with `dry_run: false`. It chunks internally. Pas
 
 **Never send the file again, while it posts or after.** A second import onto the same account is refused while one is posting (`import_in_progress`). If it is your firm's import, the refusal names the run to check. If it is another firm's import on a company you share, it gives no run id; your call wrote nothing, so call again once that import has finished. Once an import is complete, every row it did not post is either **held** or **failed**:
 - **A failed row** is a refusal. Fix the cause and post that row on its own with `create_deposit` or `create_purchase`.
-- **A held row that was never sent** posts through `resolve_statement_lines`, which first re-reads the register for an entry made since.
+- **A held row that was never sent** posts through `resolve_statement_lines`, which first re-reads the register for an entry made since. It posts with the VAT code the import gave the row and lists any line posted without VAT (`without_vat`).
 - **A held row that may already be in the books** was being sent when the import stopped, or its write got no complete answer. `resolve_statement_lines` will not post it until 15 minutes after it was held. Until then it answers `still_held` with the UTC time to try again. After that it re-reads the register and reports the row as a possible duplicate if the ledger took it. Never post such a row by hand.
 
 **When `resolve_statement_lines` answers `still_held`, it is not a failure.** Read its reason. If the reason gives a time, wait until then and approve again. Do not post the line any other way.
