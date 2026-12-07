@@ -139,8 +139,10 @@ because the rules exist to code a feed there is no way to read.
   which breaks payments already allocated against the old ones. To change one
   line, send the whole set you want to end up with. To change a date or a
   reference, omit lines entirely.
-- **Amounts are tax-exclusive**, and the tax rate comes from the account unless
-  you name a tax code on the line.
+- **Amounts are tax-exclusive by default.** When the document's amounts include
+  the tax, send `GlobalTaxCalculation: TaxInclusive` (`global_tax_calculation` on
+  `create_invoice`): the total then matches the document and the tax is worked out
+  of it. The tax rate comes from the account unless you name a tax code on the line.
 - **Classes are tracking-category options; departments refuse.** On Xero a
   class is an option inside a tracking category: `search_classes` lists the
   options of every active category (each says which category it belongs to),
