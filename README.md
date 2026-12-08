@@ -12,22 +12,12 @@ connected QuickBooks Online or Xero company. Sign up at
 
 ## Install
 
-**claude.ai, Claude Desktop and Cowork**: go to **Customize → Plugins → Add →
-Add marketplace**, paste `NumbersGameBV/numbersgame-claude-plugin`, open
-**NumbersGame** and add it. Then connect each connector on the plugin's
-**Connectors** tab.
+Add **NumbersGame** from the Claude plugin directory (**Customize → Plugins**),
+then connect each connector on the plugin's **Connectors** tab. Updates arrive
+through **Check for updates** on the plugin.
 
-**Claude Code**: from a shell, run
-
-```
-claude plugin install numbers-game --marketplace NumbersGameBV/numbersgame-claude-plugin
-```
-
-**Updates**: use **Check for updates** on the plugin. In Claude Code, run
-`claude plugin update numbers-game`.
-
-Firms with their own NumbersGame Custom Skill install their firm's package from
-**Set up → Package** in the NumbersGame portal instead.
+Firms with their own NumbersGame Custom Skill get it from the NumbersGame
+portal; it uses the same eight servers.
 
 ## What it does
 
@@ -54,9 +44,20 @@ Firms with their own NumbersGame Custom Skill install their firm's package from
   and consolidated: close, reports and aging, bills, invoices, credit memos and
   vendor credits, journal entries, contracts, prepaid and other amortisation
   schedules, budgets, bank matching, the close checklist and attachments.
+- **Shopify (optional)**: read-only. Books a client's Shopify sales as one
+  summary journal per period, after you approve it.
+- **BILL (optional)**: reads a client's BILL organisation (bills, payments,
+  vendors, invoices) and drafts vendors and unpaid bills there for the client's
+  own approval. It never pays, approves, sends or voids anything.
+- **Brex (optional)**: read-only access to a client's Brex account: card spend,
+  reimbursements, bills, transactions, statements and vendors.
+- **Email & Drive (optional)**: a client's mailbox (Gmail or Outlook) and one
+  folder per company (Google Drive, OneDrive or SharePoint): sweeps mail into
+  open items, files documents to the folder and drafts replies. It sends a draft
+  only when you say so, and deletes nothing.
 
 The skill tells Claude how to run these workflows. Reads and writes are
-separate tools. Any change inside Stripe, Square or Rillet is shown as a preview and
+separate tools. Any change inside Stripe, Square, Rillet or BILL is shown as a preview and
 happens only after a person confirms it. Bank-feed lines are proposed for your
 approval unless your firm chooses to let rules post them, and imports are
 dry-run first so you see every line before anything is written.
@@ -66,12 +67,11 @@ dry-run first so you see every line before anything is written.
 | Component | What it is |
 |---|---|
 | `skills/numbers-game-wizard/` | The NumbersGame Wizard skill: `SKILL.md`, and reference files Claude opens when a job needs them: Xero, Rillet, Ramp, BILL, Brex, email and documents, Stripe, the full tool guide, and six workflows (vendor mapping, bank CSV import, budget against actual, books health check, workbook tie-out, group consolidation). |
-| `.mcp.json` | Four remote MCP servers: `numbers-game` at `https://mcp.numbersgame.xyz/mcp` (QuickBooks Online, Xero, bank feed, Stripe), `numbers-game-ramp` at `https://ramp.numbersgame.xyz/mcp` (Ramp, read-only), `numbers-game-square` at `https://square.numbersgame.xyz/mcp` (Square) and `numbers-game-rillet` at `https://rillet.numbersgame.xyz/mcp` (Rillet). |
-| `assets/icon.png` | Plugin icon. |
+| `.mcp.json` | Eight remote MCP servers: `numbers-game` at `https://mcp.numbersgame.xyz/mcp` (QuickBooks Online, Xero, bank feed, Stripe), `numbers-game-ramp` at `https://ramp.numbersgame.xyz/mcp` (Ramp, read-only), `numbers-game-square` at `https://square.numbersgame.xyz/mcp` (Square), `numbers-game-shopify` at `https://shopify.numbersgame.xyz/mcp` (Shopify, read-only), `numbers-game-bill` at `https://bill.numbersgame.xyz/mcp` (BILL), `numbers-game-brex` at `https://brex.numbersgame.xyz/mcp` (Brex, read-only), `numbers-game-rillet` at `https://rillet.numbersgame.xyz/mcp` (Rillet) and `numbers-game-email-drive` at `https://workspace.numbersgame.xyz/mcp` (Email & Drive). |
 
-All four servers are **remote**, reached over HTTPS (streamable HTTP). The plugin
-starts no local processes and ships no `npx`, `uvx` or other launcher, so there
-are no package versions to pin. The plugin contains no scripts or other code.
+All eight servers are **remote**, reached over HTTPS (streamable HTTP). The plugin
+starts no local processes and runs no package launchers, so there are no
+package versions to pin. The plugin contains no scripts or other code.
 
 ## Sign-in and permissions
 
@@ -81,9 +81,10 @@ access at any time in the NumbersGame dashboard. Which companies Claude can see,
 and whether it may change them, is decided by your firm's roles in NumbersGame:
 a viewer, or a company set to read-only, cannot write.
 
-The Ramp, Square and Rillet servers only work for firms that have that
-integration switched on, and for companies with a Ramp business, Square account
-or Rillet organisation connected. Otherwise their tools say so and change nothing.
+The Ramp, Square, Shopify, BILL, Brex, Rillet and Email & Drive servers only
+work for firms that have that integration switched on, and for companies with
+that account, store, organisation or mailbox connected. Otherwise their tools
+say so and change nothing.
 
 ## What data it sends, and to whom
 
@@ -91,11 +92,18 @@ The plugin itself collects nothing. Data moves only when Claude calls a tool:
 
 - **From Claude to NumbersGame**: the tool name and the arguments Claude
   fills in (for example a company id, a date range, or the lines of a journal
-  entry you asked for), plus your OAuth access token.
+  entry you asked for), under the sign-in you approved on NumbersGame's consent
+  screen.
 - **From NumbersGame to your ledger and sources**: we call QuickBooks Online
-  (Intuit), Xero, Rillet, Plaid (bank feeds), Stripe, Square and Ramp **on your firm's behalf**,
+  (Intuit), Xero, Rillet, Plaid (bank feeds), Stripe, Square, Shopify, BILL, Brex, Ramp,
+  Google and Microsoft **on your firm's behalf**,
   only for the companies and sources your firm connected, and only as the tool
   call requires.
+- **To Slack, when your firm connected it**: tasks NumbersGame posts to a
+  company's channel, and that channel's pinned summary.
+- **To your client's customers and vendors, only when you approve a send**:
+  QuickBooks Online or Xero emails the invoice, estimate or other document, and
+  Email & Drive sends a draft you approved from the client's mailbox.
 - **Back to Claude**: the records and reports the tool returns, which may
   include customer, vendor and employee names, amounts and bank transaction
   descriptions. They pass through Anthropic under Anthropic's own privacy
@@ -118,11 +126,19 @@ What NumbersGame **keeps**:
 - For Rillet: the organisation and entities your firm linked, a record of each
   change a person confirmed, and the ids of records Rillet reports as changed
   (kept 400 days, never their contents).
+- For Shopify: the store's domain and name, the revenue rules your firm saves,
+  and a record of what was booked per period. Never the store's customers.
+- For BILL: the organisation's id and name, and for each change a person
+  confirmed, what they were shown and what BILL answered.
+- For Brex: the account's id and name and the legal entity a company reads.
+- For Email & Drive: the mailbox address, which companies it serves, the linked
+  folder, and how far mail and folder were last swept. Never email or file
+  content.
 - OAuth tokens for your connected ledgers and sources, encrypted with
   AES-256-GCM.
 
-We do **not** copy your QuickBooks, Xero, Rillet, Stripe, Square or Ramp records into
-our database, sell your data, or train AI models on it. Data is hosted in the
+We do **not** copy your QuickBooks, Xero, Rillet, Stripe, Square, Shopify, BILL,
+Brex or Ramp records, or your clients' email and files, into our database, sell your data, or train AI models on it. Data is hosted in the
 EU (Oracle Cloud, Amsterdam).
 
 Full details, retention periods and your rights:
