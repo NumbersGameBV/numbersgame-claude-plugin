@@ -5,7 +5,7 @@ description: QuickBooks Online, Xero and Rillet bookkeeping through NumbersGame:
 
 # NumbersGame Accounting — Bookkeeping Analysis Skill
 
-**Skill version: 2026.12.07.1**
+**Skill version: 2026.12.08.1**
 
 **Skill build: public**
 
@@ -1262,7 +1262,7 @@ the same day does happen — give it a distinguishing `DocNumber` or
 - Credit applied but the aging report is unchanged → the link did not take. Surface it as unresolved; do not post a second credit to compensate
 - `bulk_create_transactions` refuses rows as duplicates → expected, not a fault. Show each refused row alongside the transaction it collided with and let the user decide per row
 - `register_incomplete` on a Xero import → expected, not a fault: the account's register does not tie to Xero's bank summary for that period, so duplicates cannot be ruled out. Follow Workflow 6 Step 5: show the difference, import month by month, and send `register_incomplete_reason` only after the user has checked the difference in Xero
-- `send_not_enabled` → this firm has not enabled document sending. Unlike bank feeds, this one *can* be switched on: a firm owner enables it in the NumbersGame dashboard. Say that plainly and move on; do not attempt the send another way
+- `send_not_enabled` → document sending is off for this firm or company. Usually a firm owner or admin switches it on under Settings in the NumbersGame dashboard; when the message says NumbersGame switched it off, the owner contacts NumbersGame support. Say that plainly and move on; do not attempt the send another way
 - CSV reconciliation figures do not match the statement → you misread the file. Re-read it. Never offer to proceed with an unreconciled import
 - `bulk_limit` on an import → the run exceeded the per-minute import ceiling. Wait the seconds it names, then re-run the remaining rows; the duplicate check makes that safe
 - Credit memo or vendor credit rejected by `create_payment` / `create_bill_payment` → those tools accept invoices and bills only, by design. Use `apply_credit_memo` / `apply_vendor_credit`
