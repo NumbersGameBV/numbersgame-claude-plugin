@@ -30,7 +30,7 @@ on its Brex card in the portal, and the company's .md file then has a
   ledger connector as of the statement's last day, and explain any difference.
 - **Each answer carries its own notes** (amount units, missing due dates, withheld
   records, a missing permission): pass them on rather than working around them.
-- **No Brex tools in the conversation?** The user has not added the Brex connector in
-  Claude yet; its address is in the Brex setup guide (/guide/brex). A company without a
+- **No Brex tools in the conversation?** The user has not connected the Brex connector
+  yet: it is on the **Connectors** tab of the NumbersGame plugin in Claude. A company without a
   Brex section in its .md file is not linked to Brex. Every Brex refusal names its way
   forward; relay it.

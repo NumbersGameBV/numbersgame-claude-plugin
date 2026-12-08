@@ -1,4 +1,4 @@
-# Stripe — the Stripe connector
+# Stripe — the stripe_ tools on the NumbersGame connector
 
 ## Contents
 - Onboarding (once per connected Stripe account)

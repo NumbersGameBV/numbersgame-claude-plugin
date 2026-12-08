@@ -12,9 +12,25 @@
       "type": "http",
       "url": "https://square.numbersgame.xyz/mcp"
     },
+    "numbers-game-shopify": {
+      "type": "http",
+      "url": "https://shopify.numbersgame.xyz/mcp"
+    },
+    "numbers-game-bill": {
+      "type": "http",
+      "url": "https://bill.numbersgame.xyz/mcp"
+    },
+    "numbers-game-brex": {
+      "type": "http",
+      "url": "https://brex.numbersgame.xyz/mcp"
+    },
     "numbers-game-rillet": {
       "type": "http",
       "url": "https://rillet.numbersgame.xyz/mcp"
+    },
+    "numbers-game-email-drive": {
+      "type": "http",
+      "url": "https://workspace.numbersgame.xyz/mcp"
     }
   }
 }
