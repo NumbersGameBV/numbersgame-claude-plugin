@@ -36,7 +36,7 @@ and the company's .md file then has a **BILL** section naming the organization.
   `bill_spend_search_transactions`, `bill_spend_search_reimbursements`,
   `bill_spend_summary` and `bill_spend_list_budgets`, only when the company's BILL
   section says it is connected.
-- **No BILL tools in the conversation?** The user has not added the BILL connector in
-  Claude yet; its address is in the BILL setup guide (/guide/bill). A company without a
+- **No BILL tools in the conversation?** The user has not connected the BILL connector
+  yet: it is on the **Connectors** tab of the NumbersGame plugin in Claude. A company without a
   BILL section in its .md file is not linked to BILL. Every BILL refusal names its way
   forward; relay it.

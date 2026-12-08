@@ -165,8 +165,8 @@ for that source is connected to the entity: the user keeps one of the two.
 **Attachments** go on an invoice, journal entry, contract, bill (the supplier's
 invoice), charge or reimbursement (the receipt): PDF, JPEG, PNG or XLSX. Rillet
 does not list what is already on a bill, charge or reimbursement, so attach a
-document there once. A document the user has: `rillet_request_attachment_upload`, upload with
-the commands it returns, then `rillet_attach_document` within the hour; if your
+document there once. A document the user has: `rillet_request_attachment_upload` gives a one-time upload address on the Rillet
+connector's own server; send the file to it as an HTTP PUT of the file's raw bytes, then `rillet_attach_document` within the hour; if your
 sandbox cannot reach the internet, say so and the user attaches it in Rillet. A
 document you write: `rillet_generate_attachment`, then `rillet_attach_document`.
 What is there already: `rillet_list_documents`.
@@ -176,5 +176,5 @@ what happened in one line and that step, and never retry it unchanged. A write i
 never re-sent blind: search for the record first. A Rillet tool that misbehaves is
 reported with `rillet_submit_feedback`, as on every other connector.
 
-**No Rillet tools in the conversation?** The user has not added the Rillet
-connector in Claude yet; its address is in the Rillet setup guide (/guide/rillet).
+**No Rillet tools in the conversation?** The user has not connected the Rillet
+connector yet: it is on the **Connectors** tab of the NumbersGame plugin in Claude.

@@ -42,4 +42,4 @@ Line: `- [ ] YYYY-MM-DD | TYPE | summary | due YYYY-MM-DD | [email](link)`, TYPE
 | Linked folder | one Drive folder per company | one OneDrive or SharePoint folder per company, linked by pasting its URL |
 | Connecting | the client's Google settings may need to trust the app | the client's IT admin may need to approve the app once (the "Ask your admin" link on the Email & Drive page); that connects no mailbox: afterwards the accountant connects with their own account |
 
-**Refusals** name the way forward; relay it. No `mail_` tools here: the Email & Drive connector is not added in Claude (/guide/email-drive).
+**Refusals** name the way forward; relay it. No `mail_` tools here? The user has not connected the Email & Drive connector yet: it is on the **Connectors** tab of the NumbersGame plugin in Claude.
