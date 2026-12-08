@@ -12,19 +12,9 @@ connected QuickBooks Online or Xero company. Sign up at
 
 ## Install
 
-**claude.ai, Claude Desktop and Cowork**: go to **Customize → Plugins → Add →
-Add marketplace**, paste `NumbersGameBV/numbersgame-claude-plugin`, open
-**NumbersGame** and add it. Then connect each connector on the plugin's
-**Connectors** tab.
-
-**Claude Code**: from a shell, run
-
-```
-claude plugin install numbers-game --marketplace NumbersGameBV/numbersgame-claude-plugin
-```
-
-**Updates**: use **Check for updates** on the plugin. In Claude Code, run
-`claude plugin update numbers-game`.
+Add **NumbersGame** from the Claude plugin directory (**Customize → Plugins**),
+then connect each connector on the plugin's **Connectors** tab. Updates arrive
+through **Check for updates** on the plugin.
 
 Firms with their own NumbersGame Custom Skill install their firm's package from
 **Set up → Package** in the NumbersGame portal instead.
@@ -80,8 +70,8 @@ dry-run first so you see every line before anything is written.
 | `.mcp.json` | Eight remote MCP servers: `numbers-game` at `https://mcp.numbersgame.xyz/mcp` (QuickBooks Online, Xero, bank feed, Stripe), `numbers-game-ramp` at `https://ramp.numbersgame.xyz/mcp` (Ramp, read-only), `numbers-game-square` at `https://square.numbersgame.xyz/mcp` (Square), `numbers-game-shopify` at `https://shopify.numbersgame.xyz/mcp` (Shopify, read-only), `numbers-game-bill` at `https://bill.numbersgame.xyz/mcp` (BILL), `numbers-game-brex` at `https://brex.numbersgame.xyz/mcp` (Brex, read-only), `numbers-game-rillet` at `https://rillet.numbersgame.xyz/mcp` (Rillet) and `numbers-game-email-drive` at `https://workspace.numbersgame.xyz/mcp` (Email & Drive). |
 
 All eight servers are **remote**, reached over HTTPS (streamable HTTP). The plugin
-starts no local processes and ships no `npx`, `uvx` or other launcher, so there
-are no package versions to pin. The plugin contains no scripts or other code.
+starts no local processes and runs no package launchers, so there are no
+package versions to pin. The plugin contains no scripts or other code.
 
 ## Sign-in and permissions
 
@@ -102,7 +92,8 @@ The plugin itself collects nothing. Data moves only when Claude calls a tool:
 
 - **From Claude to NumbersGame**: the tool name and the arguments Claude
   fills in (for example a company id, a date range, or the lines of a journal
-  entry you asked for), plus your OAuth access token.
+  entry you asked for), under the sign-in you approved on NumbersGame's consent
+  screen.
 - **From NumbersGame to your ledger and sources**: we call QuickBooks Online
   (Intuit), Xero, Rillet, Plaid (bank feeds), Stripe, Square, Shopify, BILL, Brex, Ramp,
   Google and Microsoft **on your firm's behalf**,
