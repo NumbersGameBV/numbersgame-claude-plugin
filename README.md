@@ -16,8 +16,8 @@ Add **NumbersGame** from the Claude plugin directory (**Customize → Plugins**)
 then connect each connector on the plugin's **Connectors** tab. Updates arrive
 through **Check for updates** on the plugin.
 
-Firms with their own NumbersGame Custom Skill install their firm's package from
-**Set up → Package** in the NumbersGame portal instead.
+Firms with their own NumbersGame Custom Skill get it from the NumbersGame
+portal; it uses the same eight servers.
 
 ## What it does
 
@@ -99,6 +99,8 @@ The plugin itself collects nothing. Data moves only when Claude calls a tool:
   Google and Microsoft **on your firm's behalf**,
   only for the companies and sources your firm connected, and only as the tool
   call requires.
+- **To Slack, when your firm connected it**: tasks NumbersGame posts to a
+  company's channel, and that channel's pinned summary.
 - **Back to Claude**: the records and reports the tool returns, which may
   include customer, vendor and employee names, amounts and bank transaction
   descriptions. They pass through Anthropic under Anthropic's own privacy
