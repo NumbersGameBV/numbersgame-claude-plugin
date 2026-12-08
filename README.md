@@ -101,6 +101,10 @@ The plugin itself collects nothing. Data moves only when Claude calls a tool:
   call requires.
 - **To Slack, when your firm connected it**: tasks NumbersGame posts to a
   company's channel, and that channel's pinned summary.
+- **To your client's customers and vendors, only when you approve a send**:
+  QuickBooks Online or Xero emails the invoice, estimate or other document from
+  the client's own sending identity, and Email & Drive sends a draft you
+  approved from the client's mailbox.
 - **Back to Claude**: the records and reports the tool returns, which may
   include customer, vendor and employee names, amounts and bank transaction
   descriptions. They pass through Anthropic under Anthropic's own privacy
