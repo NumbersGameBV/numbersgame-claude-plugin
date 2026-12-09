@@ -5,7 +5,7 @@ description: QuickBooks Online, Xero and Rillet bookkeeping through NumbersGame:
 
 # NumbersGame Accounting — Bookkeeping Analysis Skill
 
-**Skill version: 2026.12.08.2**
+**Skill version: 2026.12.09.1**
 
 **Skill build: public**
 
