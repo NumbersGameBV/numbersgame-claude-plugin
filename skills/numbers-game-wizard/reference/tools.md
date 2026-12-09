@@ -51,6 +51,7 @@
 - `create_time_activity` / `update_time_activity` / `search_time_activities` — Log and correct hours for an employee or vendor, billable to a customer or not
 - `create_journal_entry` / `update_journal_entry` / `delete_journal_entry` — Manual adjustments, reclassifications
 - `create_invoice` / `read_invoice` / `update_invoice` — AR invoices
+- `approve_invoices_and_bills` — **Xero only.** Approves draft and submitted sales invoices and bills, preview first, then confirm with the user's yes (details in reference/xero.md). QuickBooks posts an invoice or bill when it is created, so it has none to approve.
 - `create_bill` / `get_bill` / `update_bill` / `delete_bill` — AP bills. Each `Line` takes `ClassRef` and `DepartmentRef`, plus `CustomerRef` and `BillableStatus` to make a cost billable
 - `create_bill_payment` / `get_bill_payment` / `update_bill_payment` / `delete_bill_payment` — Pay bills against vendor balances
 - `create_estimate` / `get_estimate` / `update_estimate` — Quotes and proposals for customers. **There is no delete**

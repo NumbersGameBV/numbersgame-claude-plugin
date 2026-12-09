@@ -22,7 +22,8 @@ returning the wrong rows.
 - **Search:** customers, suppliers, invoices, bills, accounts, items.
 - **Read:** a customer, supplier, invoice or item in full.
 - **Write:** create and update contacts, create and update invoices, create
-  bills, create items and accounts, void an invoice.
+  bills, create items and accounts, approve draft invoices and bills
+  (`approve_invoices_and_bills`), void an invoice.
 - **Repeating invoices (QuickBooks too, see SKILL.md):** `list_repeating_invoices` and
   `get_repeating_invoice` read the templates, with each one's schedule, lines
   and history; deleted ones are hidden unless asked for.
@@ -157,6 +158,17 @@ because the rules exist to code a feed there is no way to read.
 - **Voiding:** a draft or submitted invoice becomes DELETED, an approved one
   VOIDED. Both keep their number and stay findable, so the audit trail survives
   either way. Say which happened.
+- **Approving drafts:** `approve_invoices_and_bills` turns draft (DRAFT) and
+  awaiting-approval (SUBMITTED) sales invoices and bills into approved
+  (AUTHORISED) ones, up to 50 per call. Approving posts each one to the books and
+  to AR or AP aging; afterwards only a void takes it out (`void_invoice` for an
+  invoice, `delete_bill` for a bill). It is two calls: the first changes nothing
+  and returns each document with a `confirm_token`. Show the user that list, and
+  call again with the same ids and the token only when they say to approve. A
+  document changed in Xero since the preview, or no longer a draft, is not
+  approved and comes back with its reason while the others go through: report
+  each one. `update_invoice` and `update_bill` cannot change Status, and credit
+  notes are not covered.
 - **Multi-currency:** aged reports convert at Xero's own rate. If Xero has no
   rate for an unpaid foreign invoice the report is refused rather than mixing
   currencies — report that as a data problem in Xero, not as a tool failure.
