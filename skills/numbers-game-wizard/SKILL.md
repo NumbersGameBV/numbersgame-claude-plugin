@@ -5,7 +5,7 @@ description: QuickBooks Online, Xero and Rillet bookkeeping through NumbersGame:
 
 # NumbersGame Accounting — Bookkeeping Analysis Skill
 
-**Skill version: 2026.12.09.1**
+**Skill version: 2026.12.10.1**
 
 **Skill build: public**
 
@@ -500,7 +500,9 @@ Every tool, by family. If a tool is named here, it is available on a QuickBooks 
 - **Report Run Tools:** `list_report_types`, `start_report_run`, `complete_report_run`, `list_report_runs`, `get_report_run`
 - **Report Template Tools:** `list_report_templates`, `run_report_template`, `write_report_commentary`, `set_report_account_group`, `get_report_run`
 - **Library Tools:** `list_library`, `get_library_entry`, `save_library_entry`, `publish_library_draft`, `discard_library_draft`, `revert_library_entry`, `delete_library_entry`, `attach_instruction`
+- **Firm Features:** `list_features`, `set_feature`
 - **Slack Tools:** `refresh_client_canvas`
+- **Client Portal Tools:** `list_client_requests`, `get_client_request`, `create_client_request`, `send_client_batch`, `set_client_visibility`, `set_close_status`, `list_client_users`, `invite_client_user`, `get_portal_usage`
 - **Search & Lookup Tools:** `search_purchases`, `search_deposits`, `search_transfers`, `search_journal_entries`, `search_invoices`, `search_bills`, `search_customers`, `search_vendors`, `search_bill_payments`, `search_estimates`, `search_employees`, `search_items`, `search_sales_receipts`, `search_credit_memos`, `search_refund_receipts`, `search_purchase_orders`, `search_vendor_credits`, `search_bank_transactions`, `search_classes`, `search_departments`, `search_accounts`, `search_help`, `get_help_article`, `submit_feedback`, `get_purchase`, `get_deposit`, `get_transfer`, `get_journal_entry`
 - **Bank Feed Tools:** `list_plaid_items`, `list_plaid_accounts`, `refresh_live_bank_balance`, `plaid_sync_status`, `search_plaid_transactions`, `plaid_transactions_summary`, `propose_bank_coding`, `preview_bulk_classification`, `book_bank_transaction`, `bulk_book_bank_transactions`, `reverse_bank_booking`, `list_held_bank_transactions`, `get_booking_run`, `update_booking_run`, `post_booking_run`, `set_accounting_policy`, `mark_plaid_transaction_ignored`, `report_bank_booking_run`, `propose_never_billed_vendors`, `propose_descriptor_aliases`
 - **Group Tools:** `set_group_structure`, `report_group_consolidated`
