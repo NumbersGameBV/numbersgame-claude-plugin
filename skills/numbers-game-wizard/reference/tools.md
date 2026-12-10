@@ -21,6 +21,7 @@
 - Report Template Tools (the firm's own report, filled by the server)
 - Library Tools (the firm's prompts, instructions and report templates)
 - Slack Tools
+- Client Portal Tools
 - Search & Lookup Tools
 - Bank Feed Tools — the booking pipeline, not a place to read from
 - When the feed holds a line
@@ -258,6 +259,16 @@ Everyone in the firm can read its library; only an owner or admin can change it 
 ### Slack Tools
 - `refresh_client_canvas` — Rewrite this company's Slack canvas from current data. Use after a close or a material change, so the channel's pinned summary is not stale.
 
+### Client Portal Tools
+The client portal is where a company's own people (the firm's client) answer the firm's questions, upload documents and see the period's status. Everything the client sees is the firm's choice, and nothing reaches the client without the user's yes.
+- `list_client_requests` / `get_client_request` — what the client sees: each request (documents, questions, transaction questions, to-dos), its status and due date, and, in one request, its lines and the client's answers. The client's own words are read in the NumbersGame portal, not here. An answered bank line stays held in the booking run until the user accepts that answer.
+- `create_client_request` — drafts a request; the client sees nothing yet. Write the title for the client, in plain words, not bookkeeping terms.
+- `set_client_visibility` — shows a firm task to the client (title, due date and status only, never its description or internal comments), or hides it. Ask the user first.
+- `send_client_batch` — sends the drafts to the client as one email. Two calls: the first is a preview and sends nothing; show it, and call again with its `confirm_token` only when the user says yes.
+- `list_client_users` / `invite_client_user` — who at the client can see this company, at which level (admin, contributor, viewer). An invite emails someone outside the firm, so it is the same two calls: preview, then the token only after the user's yes. Only a firm owner or admin may invite.
+- `set_close_status` — what the client sees about a period: not started, in progress, partially closed or closed, with an optional note. It does not close the books; `record_close` does that. The client sees it at once, so confirm the status and note with the user first.
+- `get_portal_usage` — the firm's portal numbers: client users, activity, requests sent and answered, time to the first answer.
+
 ### Search & Lookup Tools
 
 **Some obvious fields are not filterable, and QuickBooks decides which.** A search tool refuses a field its entity cannot be queried on, by name, before spending the call — so read the refusal rather than retrying with a synonym. The two that catch people, both measured:
@@ -275,6 +286,7 @@ Everyone in the firm can read its library; only an owner or admin can change it 
 - `search_accounts` — Chart-of-accounts lookup (also serves as the QBO connectivity check)
 - `search_help` / `get_help_article` — NumbersGame's own help center (SOPs, help pages, prompts, this skill), not the books. For "how do I…" questions; see **When the user asks how to use NumbersGame**
 - `submit_feedback`: reports to the NumbersGame team that a tool **failed or could not do the job**. Two calls: the first only shows the text; the second sends it after the person agrees. See **When a NumbersGame tool fails**
+- `list_features` / `set_feature` — the advanced features NumbersGame has offered this firm (such as the AI runner, instruction templates or the firm's own Xero app): what each does and whether it is on. These are NumbersGame settings for the whole firm, not ledger data, so neither takes a `realm_id`. Only an owner or admin, on a connection authorised to make changes, may switch one; `can_switch` says whether this person may, and anyone else is told an owner or admin decides. `set_feature` is two calls: the first changes nothing and returns what the feature does and a `confirm_token`; tell the person, and call again with the token only when they say yes. A feature NumbersGame has not offered cannot be switched on here: say the firm can ask NumbersGame support for it. The same switch is in NumbersGame under Settings, then Features. When `list_companies` returns `offered_features`, mention it once, in one line, and do not bring it up again.
 - `get_purchase` / `get_deposit` / `get_transfer` / `get_journal_entry`
 - **To read many records, use one search, not many `get_` calls.** Pass their ids to that type's `search_` tool as `criteria: [{field: "Id", operator: "IN", value: [the ids]}]`, and make QuickBooks calls one at a time rather than in parallel: QuickBooks rate-limits a parallel burst (code 3001). Customer payments have no search tool; list them with `search_bank_transactions` on the account they were received into.
 
