@@ -5,7 +5,7 @@ description: QuickBooks Online, Xero and Rillet bookkeeping through NumbersGame:
 
 # NumbersGame Accounting — Bookkeeping Analysis Skill
 
-**Skill version: 2026.12.10.1**
+**Skill version: 2026.12.13.1**
 
 **Skill build: public**
 
@@ -496,7 +496,7 @@ Every tool, by family. If a tool is named here, it is available on a QuickBooks 
 - **Budget Tools:** `create_budget`, `update_budget`, `delete_budget`
 - **Vendor Mapping or Bank Rules Tools:** `get_vendor_mappings`, `upsert_vendor_mapping`, `add_descriptor_aliases`
 - **Payroll Tools:** `search_employees`, `get_employee`, `report_payroll_costs`, `set_employee_departments`
-- **Task Tools:** `list_tasks`, `create_task`, `update_task_status`, `create_task_schedule`
+- **Task Tools:** `list_tasks`, `create_task`, `update_task_status`, `update_task_labels`, `create_task_schedule`
 - **Report Run Tools:** `list_report_types`, `start_report_run`, `complete_report_run`, `list_report_runs`, `get_report_run`
 - **Report Template Tools:** `list_report_templates`, `run_report_template`, `write_report_commentary`, `set_report_account_group`, `get_report_run`
 - **Library Tools:** `list_library`, `get_library_entry`, `save_library_entry`, `publish_library_draft`, `discard_library_draft`, `revert_library_entry`, `delete_library_entry`, `attach_instruction`
