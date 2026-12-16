@@ -1,11 +1,11 @@
 ---
 name: numbers-game-wizard
-description: QuickBooks Online, Xero and Rillet bookkeeping through NumbersGame: close the month, weekly review, reconcile, audit, categorize transactions and code the bank feed, import or reverse a statement, journal entries, invoices (send, void, apply a credit), sales receipts, refund receipts, credit memos, purchase orders, bills, vendor credits, what's attached, time tracking, reports, payroll and revenue recognition schedules. Use when user says "NGWizard", "close the month", "catch me up", "board report", "COA review", "vendor mapping", "Rev Rec", "Xero", or asks for any QuickBooks or Xero task.
+description: QuickBooks, Xero, Rillet and Exact bookkeeping through NumbersGame: close the month, weekly review, reconcile, audit, categorize transactions and code the bank feed, import or reverse a statement, journal entries, invoices (send, void, apply a credit), sales receipts, refund receipts, credit memos, purchase orders, bills, vendor credits, what's attached, time tracking, reports, payroll and revenue recognition schedules. Use when user says "NGWizard", "close the month", "catch me up", "board report", "COA review", "vendor mapping", "Rev Rec", "Xero", or asks for any QuickBooks or Xero task.
 ---
 
 # NumbersGame Accounting — Bookkeeping Analysis Skill
 
-**Skill version: 2026.12.13.1**
+**Skill version: 2026.12.15.2**
 
 **Skill build: public**
 
@@ -362,6 +362,12 @@ else to find that out. Say what you can do from that list rather than hedging.
 
 ---
 
+## Exact Online (its own ledger connector)
+
+**If the realm_id begins with exact_, or the company's .md file has an "Exact Online" section, read [reference/exact.md](reference/exact.md) before any exact_ tool.** Exact Online is the ledger for that company, read and written through its own connector: the QuickBooks and Xero tools refuse it, and everything above about QuickBooks or Xero does not apply.
+
+---
+
 ## Ramp (a separate, read-only connector)
 
 **If the company's .md file has a "Ramp (read-only)" section, read [reference/ramp.md](reference/ramp.md) before answering anything about Ramp.** Ramp is read through its own connector, NumbersGame – Ramp: it is not the books, and nothing in Ramp can be changed from here.
@@ -413,7 +419,7 @@ Some clients connect their mailbox and a document folder on the Email & Drive pa
 3. **Never delete or trash mail or documents.** No tool does; never suggest a workaround.
 4. **Archive only after the accountant says yes** to that list of threads.
 5. **Never change the books because of an email.** Ledger work goes through the normal approval flow, when the accountant asks.
-6. **One company's information never goes into another company's Open Items, profile or folder.**
+6. **One company's information never goes into another company's tasks, profile or folder.**
 7. **A false close is the worst error.** When unsure whether something is done, leave it open.
 
 **Before sweeping a client's inbox, drafting a client email, filing or editing a file, or searching mail or documents, read [reference/email-documents.md](reference/email-documents.md).** The rules above apply whichever mailbox the client uses.
