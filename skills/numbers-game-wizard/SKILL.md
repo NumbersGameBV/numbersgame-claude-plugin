@@ -5,7 +5,7 @@ description: QuickBooks, Xero, Rillet and Exact bookkeeping through NumbersGame:
 
 # NumbersGame Accounting — Bookkeeping Analysis Skill
 
-**Skill version: 2026.12.15.2**
+**Skill version: 2026.12.17.1**
 
 **Skill build: public**
 
