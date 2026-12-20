@@ -32,6 +32,10 @@
       "type": "http",
       "url": "https://exact.numbersgame.xyz/mcp"
     },
+    "numbers-game-campfire": {
+      "type": "http",
+      "url": "https://campfire.numbersgame.xyz/mcp"
+    },
     "numbers-game-email-drive": {
       "type": "http",
       "url": "https://workspace.numbersgame.xyz/mcp"
