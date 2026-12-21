@@ -5,7 +5,7 @@ description: QuickBooks, Xero, Rillet and Exact bookkeeping through NumbersGame:
 
 # NumbersGame Accounting — Bookkeeping Analysis Skill
 
-**Skill version: 2026.12.17.1**
+**Skill version: 2026.12.21.1**
 
 **Skill build: public**
 
@@ -815,7 +815,14 @@ The statement the user supplies is the authority here. If the company has a
 bank feed you may corroborate with `search_plaid_transactions`; if it does not,
 work from the statement against the QuickBooks register and say which you used.
 
-1. Match GL transactions to statement by date + amount (tolerance: ±$0.01)
+1. Match GL transactions to statement lines on date, amount (tolerance: ±$0.01)
+   **and payee**: the GL entry's vendor or payee against the statement line's
+   description. Two payments of the same amount a few days apart are common, and
+   a match on amount and date alone still ties the reconciliation, so nothing
+   else will catch a wrong one. When the payee disagrees, it is not a match: list
+   both items as unmatched and ask the user. When the statement line names no
+   payee (a bare transfer, a Deel or payroll batch), say the match rests on
+   amount and date alone.
 2. Flag unmatched items on both sides
 3. For items on statement but missing from GL, propose the correct entity:
    - **Income/deposits** → `create_deposit`
