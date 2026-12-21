@@ -25,7 +25,9 @@ asks whether it agrees with the books.
 3. Per account: schedule total, ledger balance, difference.
 4. Explain each difference from the workbook's rows and the account's postings
    (`qbo_report_general_ledger` for the account; on Xero, see
-   reference/xero.md). Match rows to postings by amount and date.
+   reference/xero.md). Match rows to postings by amount and date, and by
+   counterparty when both sides name one: a row whose counterparty differs is
+   unmatched, even when the amount and date fit.
 5. Check the workbook itself along the way: broken formulas or error values,
    totals that do not equal their rows, rows dated after the as-of date, and a
    closing balance that does not roll forward from the opening one.
