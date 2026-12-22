@@ -17,7 +17,7 @@ then connect each connector on the plugin's **Connectors** tab. Updates arrive
 through **Check for updates** on the plugin.
 
 Firms with their own NumbersGame Custom Skill get it from the NumbersGame
-portal; it uses the same nine servers.
+portal; it uses the same ten servers.
 
 ## What it does
 
@@ -48,6 +48,11 @@ portal; it uses the same nine servers.
   Online administration: reports and the general ledger, customers and
   suppliers, items, sales and purchase orders, quotations, sales invoices,
   journal entries, projects and hours.
+- **Campfire (optional)**: works in a client's Campfire workspace, per entity or
+  for the whole workspace: reports and aging, journal entries, bills, invoices,
+  credit and debit memos, vendors, customers and tags. It reads contracts, fixed
+  assets, bank reconciliations and the close checklist; matching a
+  reconciliation and completing a close task are done in Campfire.
 - **Shopify (optional)**: read-only. Books a client's Shopify sales as one
   summary journal per period, after you approve it.
 - **BILL (optional)**: reads a client's BILL organisation (bills, payments,
@@ -62,18 +67,21 @@ portal; it uses the same nine servers.
 
 The skill tells Claude how to run these workflows. Reads and writes are
 separate tools. Any change inside Stripe, Square, Rillet or BILL is shown as a preview and
-happens only after a person confirms it. Bank-feed lines are proposed for your
-approval unless your firm chooses to let rules post them, and imports are
-dry-run first so you see every line before anything is written.
+happens only after a person confirms it. In Campfire that preview step exists
+only for emailing a credit memo; every other change there is made in one call,
+and the skill tells Claude to show it to you and wait for your yes first.
+Bank-feed lines are proposed for your approval unless your firm chooses to let
+rules post them, and imports are dry-run first so you see every line before
+anything is written.
 
 ## What is in the plugin
 
 | Component | What it is |
 |---|---|
-| `skills/numbers-game-wizard/` | The NumbersGame Wizard skill: `SKILL.md`, and reference files Claude opens when a job needs them: Xero, Rillet, Exact Online, Ramp, BILL, Brex, email and documents, Stripe, the full tool guide, and six workflows (vendor mapping, bank CSV import, budget against actual, books health check, workbook tie-out, group consolidation). |
-| `.mcp.json` | Nine remote MCP servers: `numbers-game` at `https://mcp.numbersgame.xyz/mcp` (QuickBooks Online, Xero, bank feed, Stripe), `numbers-game-ramp` at `https://ramp.numbersgame.xyz/mcp` (Ramp, read-only), `numbers-game-square` at `https://square.numbersgame.xyz/mcp` (Square), `numbers-game-shopify` at `https://shopify.numbersgame.xyz/mcp` (Shopify, read-only), `numbers-game-bill` at `https://bill.numbersgame.xyz/mcp` (BILL), `numbers-game-brex` at `https://brex.numbersgame.xyz/mcp` (Brex, read-only), `numbers-game-rillet` at `https://rillet.numbersgame.xyz/mcp` (Rillet), `numbers-game-exact` at `https://exact.numbersgame.xyz/mcp` (Exact Online) and `numbers-game-email-drive` at `https://workspace.numbersgame.xyz/mcp` (Email & Drive). |
+| `skills/numbers-game-wizard/` | The NumbersGame Wizard skill: `SKILL.md`, and reference files Claude opens when a job needs them: Xero, Rillet, Exact Online, Campfire, Ramp, BILL, Brex, email and documents, Stripe, the full tool guide, and six workflows (vendor mapping, bank CSV import, budget against actual, books health check, workbook tie-out, group consolidation). |
+| `.mcp.json` | Ten remote MCP servers: `numbers-game` at `https://mcp.numbersgame.xyz/mcp` (QuickBooks Online, Xero, bank feed, Stripe), `numbers-game-ramp` at `https://ramp.numbersgame.xyz/mcp` (Ramp, read-only), `numbers-game-square` at `https://square.numbersgame.xyz/mcp` (Square), `numbers-game-shopify` at `https://shopify.numbersgame.xyz/mcp` (Shopify, read-only), `numbers-game-bill` at `https://bill.numbersgame.xyz/mcp` (BILL), `numbers-game-brex` at `https://brex.numbersgame.xyz/mcp` (Brex, read-only), `numbers-game-rillet` at `https://rillet.numbersgame.xyz/mcp` (Rillet), `numbers-game-exact` at `https://exact.numbersgame.xyz/mcp` (Exact Online), `numbers-game-campfire` at `https://campfire.numbersgame.xyz/mcp` (Campfire) and `numbers-game-email-drive` at `https://workspace.numbersgame.xyz/mcp` (Email & Drive). |
 
-All nine servers are **remote**, reached over HTTPS (streamable HTTP). The plugin
+All ten servers are **remote**, reached over HTTPS (streamable HTTP). The plugin
 starts no local processes and runs no package launchers, so there are no
 package versions to pin. The plugin contains no scripts or other code.
 
@@ -85,9 +93,9 @@ access at any time in the NumbersGame dashboard. Which companies Claude can see,
 and whether it may change them, is decided by your firm's roles in NumbersGame:
 a viewer, or a company set to read-only, cannot write.
 
-The Ramp, Square, Shopify, BILL, Brex, Rillet, Exact Online and Email & Drive servers only
+The Ramp, Square, Shopify, BILL, Brex, Rillet, Exact Online, Campfire and Email & Drive servers only
 work for firms that have that integration switched on, and for companies with
-that account, store, organisation, administration or mailbox connected. Otherwise their tools
+that account, store, organisation, administration, workspace or mailbox connected. Otherwise their tools
 say so and change nothing.
 
 ## What data it sends, and to whom
@@ -99,15 +107,16 @@ The plugin itself collects nothing. Data moves only when Claude calls a tool:
   entry you asked for), under the sign-in you approved on NumbersGame's consent
   screen.
 - **From NumbersGame to your ledger and sources**: we call QuickBooks Online
-  (Intuit), Xero, Rillet, Exact Online, Plaid (bank feeds), Stripe, Square, Shopify, BILL, Brex, Ramp,
+  (Intuit), Xero, Rillet, Exact Online, Campfire, Plaid (bank feeds), Stripe, Square, Shopify, BILL, Brex, Ramp,
   Google and Microsoft **on your firm's behalf**,
   only for the companies and sources your firm connected, and only as the tool
   call requires.
 - **To Slack, when your firm connected it**: tasks NumbersGame posts to a
   company's channel, and that channel's pinned summary.
 - **To your client's customers and vendors, only when you approve a send**:
-  QuickBooks Online or Xero emails the invoice, estimate or other document, and
-  Email & Drive sends a draft you approved from the client's mailbox.
+  QuickBooks Online or Xero emails the invoice, estimate or other document,
+  Campfire emails a credit memo, and Email & Drive sends a draft you approved
+  from the client's mailbox.
 - **Back to Claude**: the records and reports the tool returns, which may
   include customer, vendor and employee names, amounts and bank transaction
   descriptions. They pass through Anthropic under Anthropic's own privacy
@@ -132,6 +141,11 @@ What NumbersGame **keeps**:
   (kept 400 days, never their contents).
 - For Exact Online: the login's country site, which administrations your firm
   linked to companies, and who connected it. Never the administration's records.
+- For Campfire: the workspace's id and name, the id and email address of the
+  Campfire user who connected it, the entities your firm linked, a record of each
+  change (who asked, the record's id and any field Campfire did not keep; for an
+  emailed credit memo, what the person was shown), and the ids of records
+  Campfire reports as changed (kept 400 days, never their contents).
 - For Shopify: the store's domain and name, the revenue rules your firm saves,
   and a record of what was booked per period. Never the store's customers.
 - For BILL: the organisation's id and name, and for each change a person
@@ -143,7 +157,7 @@ What NumbersGame **keeps**:
 - OAuth tokens for your connected ledgers and sources, encrypted with
   AES-256-GCM.
 
-We do **not** copy your QuickBooks, Xero, Rillet, Exact Online, Stripe, Square, Shopify, BILL,
+We do **not** copy your QuickBooks, Xero, Rillet, Exact Online, Campfire, Stripe, Square, Shopify, BILL,
 Brex or Ramp records, or your clients' email and files, into our database, sell your data, or train AI models on it. Data is hosted in the
 EU (Oracle Cloud, Amsterdam).
 
