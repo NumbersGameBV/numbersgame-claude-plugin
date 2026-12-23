@@ -36,7 +36,7 @@ same months a year earlier where the books go back that far.
 4. **Bookkeeping hygiene.**
    - Uncategorised items: balances on Uncategorized or Ask My Accountant
      accounts (`qbo_report_trial_balance`), and held bank lines
-     (`list_held_bank_transactions`) when the company has a bank feed.
+     (`list_held_bank_transactions`) when `bank_feed` is not off and the company has a bank feed.
    - Unapplied credits: credit memos and vendor credits with an open balance
      (`search_credit_memos` filtered on Balance; `search_vendor_credits` takes no Balance filter on QuickBooks, so list them and keep those whose `Balance` is above 0).
    - Stale open items: invoices and bills open more than 90 days (the aging
