@@ -1,11 +1,11 @@
 ---
 name: numbers-game-wizard
-description: QuickBooks, Xero, Rillet and Exact bookkeeping through NumbersGame: close the month, weekly review, reconcile, audit, categorize transactions and code the bank feed, import or reverse a statement, journal entries, invoices (send, void, apply a credit), sales receipts, refund receipts, credit memos, purchase orders, bills, vendor credits, what's attached, time tracking, reports, payroll and revenue recognition schedules. Use when user says "NGWizard", "close the month", "catch me up", "board report", "COA review", "vendor mapping", "Rev Rec", "Xero", or asks for any QuickBooks or Xero task.
+description: QuickBooks, Xero, Rillet, Exact and Campfire bookkeeping through NumbersGame: close the month, weekly review, reconcile, audit, categorize transactions and code the bank feed, import or reverse a statement, journal entries, invoices (send, void, apply a credit), sales receipts, refund receipts, credit memos, purchase orders, bills, vendor credits, what's attached, time tracking, reports, payroll and revenue recognition schedules. Use when user says "NGWizard", "close the month", "catch me up", "board report", "COA review", "vendor mapping", "Rev Rec", "Xero", or any QuickBooks or Xero task.
 ---
 
 # NumbersGame Accounting — Bookkeeping Analysis Skill
 
-**Skill version: 2026.12.22.1**
+**Skill version: 2026.12.23.1**
 
 **Skill build: public**
 
@@ -69,6 +69,13 @@ the skill is current because no notice came back. A notice is absent either
 because we checked and found nothing, or because you did not give us what the
 check needs — and only you can tell which. If you did not send a version, say
 that, not that everything is up to date.
+
+**Read `features` in the reply.** It says whether the bank feed (`bank_feed`)
+and the client portal (`client_portal`) are on for this firm; `list_companies`
+says the same. When one is `off`, do not call any of its tools for this firm, in
+any workflow: skip those steps, and follow `features_note` if the user asks for
+that feature. `on` means enabled for the firm, not that this company has a bank
+connected. A feature that is not listed is unknown, not off: work as usual.
 
 Working on a company group rather than one company? Same call, with the group's
 `pc_...` id as `realm_id` and the version from the group's own `.md`.
@@ -153,7 +160,7 @@ against measured behaviour.
 - Call `qbo_generate_supporting_memo` directly, or use `bash_tool` / `create_file` / any local file generation for an XLSX or PDF — everything goes through `generate_attachment`, and its signed URL is the deliverable rather than something to rebuild locally
 - Answer a question about what is on an account by reading the bank feed, or describe QuickBooks register data as "the bank feed" — see Where bank data comes from
 - Report that a company has no bank transactions, or nothing left to categorise, without first confirming a feed exists for it
-- Tell a user to reconnect to fix bank access — it never grants it; the bank feed is approved once for the whole firm — or suggest bank connections can be enabled, bought, requested or arranged, without knowing whether their firm has them
+- Tell a user to reconnect to fix bank access — it never grants it; the bank feed is approved once for the whole firm — or pitch bank connections. If the user asks for the bank feed and it is off, say what `features_note` says, once
 - Send a document without an approval naming the resolved recipient address, in a batch, or as a step inside a larger approved workflow — sending is always its own decision. The one batch allowed is overdue reminders through `send_overdue_invoice_reminders`, after the user has seen the whole list
 - Tell a user a document was delivered or received on the strength of `EmailStatus` or `DeliveryInfo`, or delete or void a document you have just emailed
 - Send `reconciled_change_reason` without the user explicitly deciding to change a finished reconciliation and accepting that they will re-do it — it is a decision to take the books out of balance, not a parameter that makes a refusal go away
@@ -368,6 +375,12 @@ else to find that out. Say what you can do from that list rather than hedging.
 
 ---
 
+## Campfire (its own ledger connector)
+
+**If the realm_id begins with campfire_, or the company's .md file has a "Campfire" section, read [reference/campfire.md](reference/campfire.md) before any campfire_ tool.** Campfire is the ledger for that company, read and written through its own connector: the QuickBooks and Xero tools refuse it, and everything above about QuickBooks or Xero does not apply.
+
+---
+
 ## Ramp (a separate, read-only connector)
 
 **If the company's .md file has a "Ramp (read-only)" section, read [reference/ramp.md](reference/ramp.md) before answering anything about Ramp.** Ramp is read through its own connector, NumbersGame – Ramp: it is not the books, and nothing in Ramp can be changed from here.
@@ -491,7 +504,7 @@ QuickBooks applies, so use it instead of fetching everything.
 Every tool, by family. If a tool is named here, it is available on a QuickBooks company.
 
 - **Data Tools:** `qbo_report_general_ledger`, `qbo_report_profit_and_loss`, `qbo_report_profit_and_loss_by_class`, `qbo_report_balance_sheet`, `qbo_report_ar_aging`, `qbo_report_ap_aging`, `export_financials_xlsx`, `qbo_report_cash_flow`, `qbo_report_transaction_list`, `qbo_report_trial_balance`, `search_budgets`, `get_budget`, `qbo_report_budget_vs_actuals`, `qbo_report_deferred_revenue_schedule`
-- **Transaction Tools:** `create_purchase`, `update_purchase`, `delete_purchase`, `create_deposit`, `update_deposit`, `delete_deposit`, `create_transfer`, `update_transfer`, `delete_transfer`, `create_payment`, `update_payment`, `void_payment`, `get_payment`, `create_time_activity`, `update_time_activity`, `search_time_activities`, `create_journal_entry`, `update_journal_entry`, `delete_journal_entry`, `create_invoice`, `read_invoice`, `update_invoice`, `create_bill`, `get_bill`, `update_bill`, `delete_bill`, `create_bill_payment`, `get_bill_payment`, `update_bill_payment`, `delete_bill_payment`, `create_estimate`, `get_estimate`, `update_estimate`
+- **Transaction Tools:** `create_purchase`, `update_purchase`, `delete_purchase`, `create_deposit`, `update_deposit`, `delete_deposit`, `create_transfer`, `update_transfer`, `delete_transfer`, `create_payment`, `update_payment`, `void_payment`, `get_payment`, `create_time_activity`, `update_time_activity`, `search_time_activities`, `create_journal_entry`, `update_journal_entry`, `delete_journal_entry`, `create_invoice`, `read_invoice`, `update_invoice`, `create_bill`, `get_bill`, `update_bill`, `delete_bill`, `create_bill_payment`, `get_bill_payment`, `update_bill_payment`, `delete_bill_payment`, `create_estimate`, `get_estimate`, `update_estimate`, `delete_estimate`
 - **Sales Documents:** `create_sales_receipt`, `get_sales_receipt`, `search_sales_receipts`, `update_sales_receipt`, `delete_sales_receipt`, `create_credit_memo`, `get_credit_memo`, `search_credit_memos`, `update_credit_memo`, `delete_credit_memo`, `apply_credit_memo`, `unapply_credit_memo`, `create_refund_receipt`, `get_refund_receipt`, `search_refund_receipts`, `update_refund_receipt`, `delete_refund_receipt`, `get_document_pdf`
 - **Purchase Documents:** `create_purchase_order`, `get_purchase_order`, `search_purchase_orders`, `update_purchase_order`, `delete_purchase_order`, `convert_purchase_order_to_bill`, `create_vendor_credit`, `get_vendor_credit`, `search_vendor_credits`, `update_vendor_credit`, `delete_vendor_credit`, `apply_vendor_credit`
 - **Void Tools:** `void_invoice`, `void_payment`
@@ -664,6 +677,9 @@ substitute the register and do not guess at it.
 
 ### Before reporting that a company has no bank activity
 
+If `features` says `bank_feed` is `off`, there is no feed: say so, and do not
+call the tools below. Otherwise:
+
 Confirm a feed actually exists for that company with `list_plaid_items` or
 `plaid_sync_status`, and read the `feed_status` those tools return. An empty
 result can equally mean no bank is connected, the connection needs
@@ -799,7 +815,7 @@ Required pulls (always):
   - AR Aging as of period end
   - AP Aging as of period end
   - get_ledger_settings (closing date, basis, sales tax, class/department tracking)
-  - list_held_bank_transactions, if the company has a bank feed
+  - list_held_bank_transactions, if `bank_feed` is not off and the company has a bank feed
 ```
 
 A closing date on or after the period start → stop and tell the user. A basis that
@@ -1001,7 +1017,8 @@ Standard package for full audit:
 
 ## Workflow 3: Weekly Review
 
-Lighter version, no full report required unless issues found.
+Lighter version, no full report required unless issues found. Skip bank-feed and
+client-portal steps when `features` says they are `off`; do not call a tool to find out.
 
 1. Pull GL for the past 7 days
 2. Call `get_vendor_mappings`, passing the bank descriptions of the transactions you are reviewing as `descriptors`, and auto-categorize what it matches: an `alias` or `exact` match on a **high**-confidence rule can be booked directly; `contains` and `partial` are proposals to put to the user; **low**-confidence mappings are "needs review" rather than auto-applied. Record what the user confirms: strings that belong to a vendor that already has a rule go to `add_descriptor_aliases`, all in one call; a new vendor gets a rule with `upsert_vendor_mapping`, descriptor included.
@@ -1257,7 +1274,7 @@ the same day does happen — give it a distinguishing `DocNumber` or
 - Tool error → explain in plain language and suggest a fix. Continue with the rest of the work, but a failed read is a gap, not data: name the failed call, hold every figure or decision that depended on it, and never estimate the missing value. This applies wherever an instruction says to continue with available data.
 - QuickBooks auth failure → the company has to be reconnected in the NumbersGame portal (Companies → the company → Reconnect QuickBooks); pass that on
 - `insufficient_scope` naming a `plaid:` scope → this person's access in the firm does not include it: a viewer, or a bank-feed write while the firm or company is read-only. It is the firm's own setting, not the connection — reconnecting changes nothing. An owner or admin can change it; meanwhile work from the statement.
-- `plaid_not_enabled` → no bank feed for this firm through NumbersGame. Not a fault. If the message says the bank feed is not approved yet, pass that on: an owner or admin approves it once for the whole firm in NumbersGame, and nobody needs to reconnect anything. Otherwise answer from the QuickBooks register instead, and do not suggest it can be enabled, bought or requested.
+- `plaid_not_enabled` → no bank feed for this firm through NumbersGame. Not a fault. If the message says the bank feed is not approved yet, pass that on: an owner or admin approves it once for the whole firm in NumbersGame, and nobody needs to reconnect anything. Otherwise answer from the QuickBooks register instead, call no other bank-feed tool, and do not pitch it; if the user asks for the feed, an owner can ask NumbersGame support to switch it on.
 - `forbidden_realm` → the company is not connected, is restricted from this person, or is outside the companies this connection was approved for: a connection covers All companies or Only these companies. For the last, the person adds it themselves under Security → Connected applications → Change companies (adding one asks for their password or a passkey). Never tell them to reconnect
 - `update_account` with ParentRef fails (400) → AccountSubType mismatch; flag for manual reparenting in QBO UI
 - `bulk_create_transactions` partial failure → report which rows failed and why, and correct those rows individually. Never re-submit the file. Say plainly that the import is partial; do not describe it as complete
